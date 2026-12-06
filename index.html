@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>3DS Safety Demo Videos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: companion page read on a phone while standing in front of a printed A0 poster
+   IDEA the poster itself: a tappable miniature of its panels, and every section opens with the poster box it belongs to
+   PICTURE the poster map in the header band (same panels, numbers and colours as the print), then one video per box
+   COLOUR white ground, poster navy #1B365D band, panel blue #3467B2, teal #009E73 = proximity, blue #1F4E9C = entry
+   TYPE Inter 700 + Inter 400 (the poster is set in Arial)
+   LAYOUT navy band with title and map; one column of sections (max 860px) in poster order; DATA and LIMITS fold open */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1620);--ink:light-dark(#1a1a1a,#e8ecf2);--muted:light-dark(#555b63,#a3acb8);--navy:#1B365D;--panel:#3467B2;--edge:light-dark(#d5dae1,#2a3747);--soft:light-dark(#f4f6f9,#141d29);--prox:#009E73;--proxbg:light-dark(#e6f4ef,#10261f);--entry:#1F4E9C;--entrybg:light-dark(#e9eef8,#131f33)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{padding-top:env(safe-area-inset-top,0px);scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+img{max-width:100%}
+.band{padding-block:clamp(22px,4vw,44px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.top{background:var(--navy);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(22px,4vw,44px))}
+.wrap{max-width:860px;margin:0 auto}
+h1{font-size:clamp(32px,6vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;font-weight:700}
+.sub{margin:0;font-size:16px;color:#dfe6f0;max-width:62ch;text-wrap:balance}
+.by{margin:6px 0 0;font-size:14px;color:#b9c6d8}
+.hdr{display:grid;gap:20px}
+@media(min-width:960px){.hdr{grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:32px;align-items:start}}
+.how{margin:22px 0 0;font-size:15px;color:#dfe6f0}
+.map{position:relative;width:100%;max-width:520px;aspect-ratio:2383.92/3370.32;background:#fff;border-radius:4px;overflow:hidden;isolation:isolate;container-type:inline-size;font-family:Arial,Helvetica,sans-serif;color:#1a1a1a}
+.map>*{position:absolute;margin:0}
+.map a,.map .pn{display:block;background:#fff;border:1px solid #c4c8cf;color:inherit;text-decoration:none}
+.map .bare{background:transparent;border:0}
+.map a:hover,.map a:focus-visible{outline:3px solid #ffc94a;outline-offset:1px}
+.map .zn,.map .ch{pointer-events:none}
+.map .cr{position:absolute;z-index:1;pointer-events:none;background:#fff url(p/map.jpg) no-repeat;background-size:100cqw auto}
+.map .hb{position:relative;z-index:2;display:flex;align-items:center;min-height:3.57cqw;padding:.15em .4em;background:#3467B2;color:#fff;font-weight:700;font-size:clamp(9.5px,2.2cqw,15px);line-height:1.1;letter-spacing:-.01em}
+.map>.hb{position:absolute}
+.map .nv{position:relative;z-index:2;display:block;padding:.3em .5em 0;font-size:clamp(10px,1.9cqw,11px);line-height:1.2;color:#7c838d}
+.map .lb{position:absolute;z-index:2;display:flex;gap:.35em;align-items:flex-start;font-size:clamp(10px,2.3cqw,14px);line-height:1.2;font-weight:700}
+.map .cn{flex:none;display:inline-grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;background:#1B365D;color:#fff;font-size:.85em}
+.map .ch{z-index:2;transform:translateY(-100%);padding:.2em .4em;border-radius:2px;color:#fff;font-weight:700;font-size:clamp(9px,1.8cqw,12px);line-height:1.15}
+.map .dv .lb{color:#7c838d;font-weight:400;font-size:clamp(10px,1.9cqw,11px)}
+@container (max-width:430px){.map .sm{display:none}.map .dv .lb{left:.45em!important;top:auto!important;bottom:.4em;width:auto!important}}
+main .band{padding-bottom:12px}
+section.step{margin:0 0 44px;display:flex;flex-direction:column;gap:12px}
+.hd{display:grid;grid-template-columns:minmax(0,148px) minmax(0,1fr);gap:14px;align-items:center}
+@media(min-width:640px){.hd{grid-template-columns:minmax(0,220px) minmax(0,1fr)}}
+.ref{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--muted)}
+.ref img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:left top;border:1px solid var(--edge);border-radius:6px;background:#fff}
+.ref span{font-size:13px;font-weight:600}
+.ref:hover span,.ref:focus-visible span{color:var(--ink);text-decoration:underline}
+.tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 6px}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;font-size:15px}
+:root[data-theme=dark] .num{background:#2d5590}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .num{background:#2d5590}}
+.tag{font-size:13px;font-weight:700;color:#fff;padding:3px 9px;border-radius:5px}
+.tag.prox{background:var(--prox)}
+.tag.entry{background:var(--entry)}
+.tag.layer{color:var(--muted);border:1px solid var(--edge);font-weight:600}
+.tag.panel{background:var(--panel)}
+h2{font-size:clamp(20px,3.4vw,24px);line-height:1.2;margin:0;font-weight:700;text-wrap:balance}
+.lead{margin:4px 0 0;color:var(--muted);font-size:15px}
+.frame{position:relative;background:#000;border:1px solid var(--edge);border-radius:8px;overflow:hidden}
+.frame video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+.step>p{margin:0;max-width:70ch}
+.step p.watch{color:var(--muted);font-size:15px}
+.step p.watch b{color:var(--ink);font-weight:600}
+.pair{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.pair figure{margin:0;display:flex;flex-direction:column;gap:8px}
+.pair figcaption{font-size:15px}
+.pair figcaption b{display:block;font-size:17px}
+.back{align-self:flex-start;font-size:14px;color:var(--muted);text-decoration:none;padding:10px 0}
+.back:hover,.back:focus-visible{color:var(--ink);text-decoration:underline}
+details{border:1px solid var(--edge);border-radius:8px;padding:0 14px;margin:8px 0 4px;background:var(--soft)}
+summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;min-height:52px;font-weight:600;font-size:16px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";flex:none;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s;margin:0 4px}
+details[open] summary::before{transform:rotate(45deg)}
+summary span{font-weight:400;font-size:14px;color:var(--muted)}
+summary:focus-visible{outline:2px solid var(--entry);outline-offset:2px;border-radius:4px}
+.inner{padding:4px 0 16px;display:flex;flex-direction:column;gap:22px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media(min-width:620px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.grid figure{margin:0;display:flex;flex-direction:column;gap:6px}
+.grid figcaption{font-size:15px}
+.grid figcaption span{color:var(--muted)}
+.foot{font-size:13px;color:var(--muted);border-top:1px solid var(--edge);padding-top:14px;margin:8px 0 0}
+@media(prefers-reduced-motion:reduce){summary::before{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="band top">
+  <div class="wrap hdr">
+    <div>
+      <h1>Demo videos</h1>
+      <p class="sub">Worker Safety Monitoring in Multi-Tier Shuttle Warehouse: Geometric and Action-Level Risk Assessment</p>
+      <p class="by">Hyeseo Yoon, Young Jae Jang · KAIST</p>
+      <p class="how">This map is the poster. Tap a panel to see its video.</p>
+    </div>
+    <nav class="map" id="map" aria-label="Poster map"></nav>
+  </div>
+</header>
+
+<main>
+  <div class="band">
+    <div class="wrap" id="steps"></div>
+    <div class="wrap">
+      <p class="foot">Lab testbed with staged entries by 9 participants. Faces are pixelated. Videos are muted and loop; use the video controls for full screen.</p>
+    </div>
+  </div>
+</main>
+
+<script>
+{
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"}[c]));
+
+  // Poster map: every box sits at its real position on the A0 poster (poster units: 1324 wide, 1871.8 tall).
+  // Photos, title band and small figures are cut from p/map.jpg (the poster itself); labels are live text.
+  const K = 100 / 1324, u = v => +(v * K).toFixed(3) + "cqw";
+  const at = (r, o = [0, 0]) => `left:${u(r[0] - o[0])};top:${u(r[1] - o[1])};width:${u(r[2] - r[0])};height:${u(r[3] - r[1])}`;
+  const cut = (r, o) => `<i class="cr${r[4] ? " " + r[4] : ""}" style="${at(r, o)};background-position:${u(-r[0])} ${u(-r[1])}"></i>`;
+  const lab = (l, o) => `<span class="lb" style="left:${u(l[0] - o[0])};top:${u(l[1] - o[1])};width:${u(l[2] - l[0])}">${l[3] ? `<span class="cn">${l[3]}</span>` : ""}<span>${l[4]}</span></span>`;
+  const map = [
+    {cut: [0, 0, 1324, 184.3]},
+    {cut: [45.6, 199.9, 1276.8, 283.5]},
+    {r: [45.8, 299.3, 339.3, 574.8], href: "#motivation", hb: "MOTIVATION", cuts: [[55.2, 421.9, 329.9, 551.8]]},
+    {cut: [339.3, 430, 358.5, 475]}, {cut: [964.3, 430, 983.5, 475]},
+    {r: [358.5, 299.3, 964.3, 574.8], hb: "PROBLEM", none: true, cuts: [[367.5, 413.1, 954.9, 565]]},
+    {r: [983.5, 299.3, 1277, 574.8], hb: "GAP &amp; KEY IDEA", none: true, cuts: [[992.5, 470.6, 1267.2, 565]]},
+    {bar: [45.6, 590.2, 1276.8, 637.8], t: "FRAMEWORK &amp; RESULTS"},
+    {r: [45.8, 650.4, 1277, 854.7], deco: true},
+    {r: [45.8, 650.4, 420, 854.7], href: "#s1", bare: true, lab: [60, 707, 412, "1", "Where are the shuttles?"]},
+    {r: [425.9, 659.8, 898.1, 833.3], href: "#s23", pic: true, aria: "3D frame: log-based shuttles and CCTV joints"},
+    {r: [905, 650.4, 1277, 854.7], href: "#s23", bare: true, lab: [942.1, 689, 1268, "2", "Where is the worker?"], cuts: [[942, 772, 1270, 806, "sm"]]},
+    {cut: [380, 725, 426, 765]}, {cut: [898.1, 725, 942, 765]},
+    {cut: [45.8, 855.5, 1277, 892.1]},
+    {zone: [45.6, 892.1, 443.5, 1289.6], c: "#e6f4ef"}, {zone: [462.3, 892.1, 1276.8, 1289.6], c: "#eaeef7"},
+    {chip: [55.2, 927], c: "#009E73", t: "PROXIMITY"}, {chip: [471.9, 927], c: "#1F4E9C", t: "ENTRY"},
+    {r: [55.4, 929.5, 434.1, 1157.8], href: "#s23", lab: [64.4, 938.5, 426, "3", "Too close to a moving shuttle?"], cuts: [[64.4, 1026.1, 281.9, 1148, "sm"], [286, 1025, 432, 1150, "sm"]]},
+    {r: [472.1, 929.5, 850.7, 1157.8], href: "#s4", lab: [481.1, 938.5, 843, "4", "Is a joint past the rack face?"], cuts: [[481.1, 1026.1, 698.6, 1148, "sm"], [702, 1025, 848, 1150, "sm"]]},
+    {r: [888.7, 929.5, 1267.4, 1157.8], href: "#s5", lab: [897.7, 938.5, 1260, "5", "Entering while hidden by the rack?"], cuts: [[897.7, 1026.1, 1115.3, 1148, "sm"], [1118, 1025, 1265, 1150, "sm"]]},
+    {cut: [230, 1157.8, 260, 1236.8]}, {cut: [142.4, 1236.8, 346.7, 1266.8]},
+    {cut: [640, 1157.8, 1100, 1223.8]}, {cut: [472.1, 1223.8, 1267.4, 1280.6]},
+    {cut: [45.8, 1289.6, 1277, 1327.8]},
+    {r: [45.8, 1327.8, 1277, 1621.7], href: "#s6", lab: [55.2, 1336.8, 1000, "6", "How urgent is each alarm?"],
+      cuts: [[88.8, 1427.5, 400.3, 1442.3], [471.9, 1427.5, 1267.2, 1442.3], [87.6, 1459.1, 401.5, 1584.7], [471.9, 1459.1, 1267.2, 1553.9], [448, 1380, 458, 1616]]},
+    {r: [45.8, 1637.6, 652, 1810.8], href: "#data", hb: "DATA", cuts: [[55, 1688, 292, 1752], [295, 1692, 642, 1806]]},
+    {r: [670.8, 1637.6, 964.3, 1810.8], href: "#limits", hb: "LIMITS &amp; NEXT STEPS"},
+    {r: [983.5, 1637.6, 1277, 1810.8], dv: true, hb: "DEMO VIDEOS", lab: [1114, 1722, 1270, "", "No video"], cuts: [[990.9, 1689.8, 1106.1, 1805, "sm"]]},
+    {cut: [0, 1824.6, 1324, 1871.8]}
+  ];
+  document.getElementById("map").innerHTML = map.map(c => {
+    if (c.cut) return cut(c.cut);
+    if (c.zone) return `<i class="zn" style="${at(c.zone)};background:${c.c}"></i>`;
+    if (c.chip) return `<span class="ch" style="left:${u(c.chip[0])};top:${u(c.chip[1])};background:${c.c}">${c.t}</span>`;
+    if (c.bar) return `<span class="hb" style="${at(c.bar)}">${c.t}</span>`;
+    const o = c.r;
+    const inner = (c.hb ? `<span class="hb">${c.hb}</span>` : "") + (c.none ? `<span class="nv">No video</span>` : "")
+      + (c.cuts || []).map(r => cut(r, o)).join("") + (c.lab ? lab(c.lab, o) : "");
+    if (c.deco) return `<i class="pn zn" style="${at(o)}"></i>`;
+    if (c.pic) return `<a href="${c.href}" class="bare" style="${at(o)};background:url(p/map.jpg) ${u(-o[0])} ${u(-o[1])}/100cqw auto no-repeat" aria-label="${c.aria}"></a>`;
+    if (c.href) return `<a href="${c.href}"${c.bare ? ` class="bare"` : ""} style="${at(o)}">${inner}</a>`;
+    return `<div class="pn${c.dv ? " dv" : ""}" style="${at(o)}">${inner}</div>`;
+  }).join("");
+
+  const T = {prox: ["prox", "PROXIMITY"], entry: ["entry", "ENTRY"]};
+  const L = s => ["layer", s], P = s => ["panel", s];
+  const vid = (v, w, h, eager) => `<div class="frame" style="aspect-ratio:${w}/${h}"><video src="v/${esc(v)}.mp4" poster="v/${esc(v)}.jpg" width="${w}" height="${h}" muted loop playsinline controls preload="${eager ? "auto" : "none"}" data-auto></video></div>`;
+
+  const steps = [
+    {id: "s1", ref: "p1", refAlt: "Poster box 1, Where are the shuttles?", nums: ["1"], tags: [],
+      title: "Where are the shuttles?", lead: "Hidden shuttle: CCTV can't see inside the rack.",
+      v: ["c1_hidden", 1280, 720],
+      text: "Shuttle positions and routes come from the AMHS control log and are drawn into the camera view, so a shuttle stays on screen even where the rack hides it.",
+      watch: "pink boxes = shuttles placed from the log. Later the worker crouches into the rack: the rack hides the body and the skeleton drops out, then the worker comes back out."},
+    {id: "s23", ref: "p2", refAlt: "Poster boxes 2 and 3, Where is the worker? Too close to a moving shuttle?", nums: ["2", "3"], tags: [T.prox, L("Geometric layer")],
+      title: "Where is the worker? Too close to a moving shuttle?", lead: "Joints both CCTVs agree on, and log-based shuttles, in one 3D frame.",
+      v: ["c23_prox", 1280, 960],
+      text: "Top: one 3D frame with the worker's joints from the two cameras (updated at 5 Hz) and the shuttle from the AMHS log. Bottom: the two cameras. A worker stands beside the rack while a shuttle moves on the level beside them; the alarm fires when the worker is closer than the ISO 13855 safety distance at shuttle speed.",
+      watch: "the badge at the top right. Warning = a moving shuttle getting closer; Caution = the shuttle stopped or moving away. Filled joints = both cameras agree."},
+    {id: "s4", ref: "p4", refAlt: "Poster box 4, Is a joint past the rack face?", nums: ["4"], tags: [T.entry, L("Geometric layer")],
+      title: "Is a joint past the rack face?", lead: "Reaching in enters the shuttle's path.",
+      v: ["c4_geo5", 1280, 600],
+      text: "A brief arm-only reach from the aisle, 2.1 s inside the rack and seen by both cameras. The geometric layer finds the wrist more than 5 cm past the rack face on the blue ticks; three ticks in a row make an alarm. The semantic layer misses this entry, which is why the two layers are joined with OR.",
+      watch: "the Geometry row, one blue tick per 7 Hz pose tick; the Semantic layer row stays empty. Played at 0.5× speed."},
+    {id: "s5", ref: "p5", refAlt: "Poster box 5, Entering while hidden by the rack?", nums: ["5"], tags: [T.entry, L("Semantic (action-level) layer")],
+      title: "Entering while hidden by the rack?", lead: "Hidden worker: joints vanish inside the rack. The semantic layer learns entry motion from joints and appearance.",
+      pair: [
+        {v: ["c5a_raygap", 1280, 720], title: "Joints too uncertain",
+          text: "As the worker reaches in, the two cameras' rays for the right wrist end up more than 7 cm apart (up to 55 cm), so geometry throws the joint away. The semantic layer raises the alarm in all 10 seeds."},
+        {v: ["c5b_unmatched", 1280, 720], title: "Seen by one camera only",
+          text: "Geometry locates joints only for a person matched in both cameras. This worker has no partner in the other camera, so there is no 3D position and no geometric alarm; the semantic layer still catches the entry."}],
+      watch: "the two labels at the top. GEOMETRY says why it gives no alarm; SEMANTIC LAYER and the pink row show the alarm."},
+    {id: "s6", ref: "p6", refAlt: "Poster box 6, How urgent is each alarm?", nums: ["6"], tags: [T.prox, T.entry],
+      title: "How urgent is each alarm?", lead: "Not every alarm is equally urgent: graded from each shuttle's state, next node and route in the AMHS log.",
+      v: ["hero_levels", 1280, 706],
+      text: "Top row: proximity alarms, Caution and Warning only. Bottom row: entry alarms at all three levels, where C is the worker's cell plus the touching cells.",
+      watch: "Proximity Caution = shuttle stopped near the worker; Warning = shuttle moving toward them. Entry Danger = a moving shuttle's next node is in C.",
+      fold: {title: "When the level is wrong", hint: "2 clips", items: [
+        {v: ["lvl_under", 1280, 960], title: "Too low", text: "The system says Warning while the true level is Danger. 50 of the 662 entry alarms (7.6%) were rated below the true level."},
+        {v: ["lvl_cons", 1280, 960], title: "On the safe side", text: "The joints are not seen just before the entry, so the entered cell is unknown (CELL ?) and every shuttle is treated as a hazard: 43 of the 662 entry alarms. With the 24 alarms rated above the true level, 67 alarms (10.1%) erred on the safe side."}]}},
+    {id: "motivation", ref: "mot", refAlt: "Poster panel Motivation", nums: [], tags: [P("MOTIVATION")],
+      title: "Lab testbed", lead: "Workers enter racks to fix stalled shuttles while others keep moving.",
+      v: ["opt_testbed", 1280, 884],
+      text: "The multi-tier shuttle rack in our lab. Each rack cell fits a worker.", watch: ""},
+    {id: "data", ref: "data", refAlt: "Poster panel Data", nums: [], tags: [P("DATA")],
+      title: "Entries by style", lead: "349 entries by 9 participants. Each clip starts 1.5 s before the body crosses the rack face; the halves are the two cameras.",
+      grid: [["data_arm", "Arm first", 190], ["data_head", "Head first", 78], ["data_squat", "Squatting", 39], ["data_leg", "Leg first", 24], ["data_bend", "Bending", 18]],
+      foldGrid: true},
+    {id: "limits", ref: "lim", refAlt: "Poster panel Limits and next steps", nums: [], tags: [P("LIMITS & NEXT STEPS")],
+      title: "Misses a worker with no detected pose", lead: "Entries missed by both layers.",
+      fold: {title: "Watch the missed entries", hint: "3 clips", items: [
+        {v: ["lim_joint", 1280, 720], title: "Joint detection fails", text: "The most common cause (5 cases): the pose model finds no usable joints during the entry."},
+        {v: ["lim_onecam", 1280, 720], title: "Arm-only reach seen by one camera", text: "Reaching in with only an arm while standing, visible in only one camera (3 cases)."},
+        {v: ["lim_dropped", 1280, 720], title: "Person detection drops out", text: "The person detector loses the worker partway through the entry (3 cases)."}]}}
+  ];
+
+  const fig = (d, h3) => `<figure>${vid(...d.v)}<figcaption><b>${esc(d.title)}</b>${esc(d.text)}</figcaption></figure>`;
+  document.getElementById("steps").innerHTML = steps.map((d, i) => `
+    <section class="step" id="${d.id}">
+      <div class="hd">
+        <a class="ref" href="#map" aria-label="Back to the poster map"><img src="p/${d.ref}.jpg" alt="${esc(d.refAlt)}" loading="lazy"><span>On the poster</span></a>
+        <div>
+          <div class="tags">${d.nums.map(n => `<span class="num">${esc(n)}</span>`).join("")}${d.tags.map(([k, t]) => `<span class="tag ${k}">${esc(t)}</span>`).join("")}</div>
+          <h2>${esc(d.title)}</h2>
+          ${d.lead ? `<p class="lead">${esc(d.lead)}</p>` : ""}
+        </div>
+      </div>
+      ${d.v ? vid(...d.v, i === 0) : ""}
+      ${d.pair ? `<div class="pair">${d.pair.map(p => fig(p)).join("")}</div>` : ""}
+      ${d.text ? `<p>${esc(d.text)}</p>` : ""}
+      ${d.watch ? `<p class="watch"><b>Watch:</b> ${esc(d.watch)}</p>` : ""}
+      ${d.grid ? `<details><summary>Five entry styles <span>3.5 s each</span></summary><div class="inner"><div class="grid">${d.grid.map(([v, l, n]) => `
+        <figure>${vid(v, 1280, 480)}<figcaption><b>${esc(l)}</b> <span>${esc(n)} entries</span></figcaption></figure>`).join("")}</div></div></details>` : ""}
+      ${d.fold ? `<details><summary>${esc(d.fold.title)} <span>${esc(d.fold.hint)}</span></summary><div class="inner">${d.fold.items.map(p => fig(p)).join("")}</div></details>` : ""}
+      <a class="back" href="#map">↑ Poster map</a>
+    </section>`).join("");
+
+  // Play a video while at least half of it is on screen; pause it otherwise. Off for reduced motion.
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const vids = [...document.querySelectorAll("video[data-auto]")];
+  if (!still && "IntersectionObserver" in window) {
+    const seen = new IntersectionObserver(entries => {
+      for (const e of entries) {
+        const v = e.target;
+        if (e.isIntersecting && e.intersectionRatio >= 0.5) { if (v.preload === "none") v.preload = "auto"; const p = v.play(); if (p) p.catch(() => {}); }
+        else if (!v.paused) v.pause();
+      }
+    }, {threshold: [0, 0.5]});
+    vids.forEach(v => seen.observe(v));
+  }
+}
+</script>
+</body>
+</html>
